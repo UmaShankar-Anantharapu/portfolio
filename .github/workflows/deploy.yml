@@ -2,7 +2,7 @@ name: Deploy Angular Portfolio to GitHub Pages
 
 on:
   push:
-    branches: [ main ]
+    branches: [ main, portfolio-v2 ]
 
 permissions:
   contents: read
