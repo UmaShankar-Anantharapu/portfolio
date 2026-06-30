@@ -1,10 +1,9 @@
 // Hero Section - Modern Layout
 .hero-section {
-  @apply min-h-screen flex items-center justify-center;
+  @apply h-screen flex items-center justify-center;
   background: var(--background-gradient);
   padding: 2rem;
   position: relative;
-  overflow: hidden;
 
   // Subtle background pattern
   &::before {
@@ -38,11 +37,13 @@
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  padding-top: 2rem;
+  padding-top: 0; // Removed top padding to pull it up
+  margin-top: -3rem; // Shift the text up
+  overflow: visible; // Needed for 3D carousel perspective overflow
 }
 
 .hero-greeting {
-  margin-bottom: 1.5rem;
+  margin-bottom: 0.75rem;
 
   .greeting-title {
     font-family: 'Orbitron', sans-serif;
@@ -59,9 +60,85 @@
   }
 }
 
+.role-subtitle {
+  font-family: 'Inter', sans-serif;
+  font-size: 1.05rem;
+  color: var(--text-color-secondary);
+  margin: 0.5rem 0 0;
+  font-weight: 400;
+}
+
+.status-indicator {
+  color: #4CAF50;
+  font-size: 0.8rem;
+  margin: 0 0.4rem;
+  animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.4; }
+}
+
 // Enhanced Typewriter Effect
 .tagline-container {
-  margin-bottom: 3rem;
+  margin-bottom: 0.75rem;
+}
+
+// CTA Buttons
+.cta-buttons {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+  margin-bottom: 1rem;
+}
+
+.cta-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.75rem 1.5rem;
+  border-radius: 8px;
+  font-family: 'Inter', sans-serif;
+  font-size: 0.95rem;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  transition: all 0.25s ease;
+
+  svg {
+    transition: transform 0.25s ease;
+  }
+
+  &:hover svg {
+    transform: translateX(4px);
+  }
+}
+
+.cta-primary {
+  background: var(--secondary-color, #26A69A);
+  color: #fff;
+  border: 2px solid var(--secondary-color, #26A69A);
+  box-shadow: 0 4px 20px rgba(38, 166, 154, 0.3);
+
+  &:hover {
+    background: transparent;
+    color: var(--secondary-color, #26A69A);
+    box-shadow: 0 6px 28px rgba(38, 166, 154, 0.5);
+    transform: translateY(-2px);
+  }
+}
+
+.cta-secondary {
+  background: transparent;
+  color: var(--text-color, #fff);
+  border: 2px solid rgba(255, 255, 255, 0.2);
+
+  &:hover {
+    border-color: var(--secondary-color, #26A69A);
+    color: var(--secondary-color, #26A69A);
+    transform: translateY(-2px);
+  }
 }
 
 .hero-subtitle {
@@ -87,58 +164,46 @@
   }
 }
 
-// Large Three.js Cube with Face Labels
-.cube-container {
-  width: 350px;
-  height: 350px;
-  margin-top: 2rem;
-  position: relative;
-  background: transparent;
-  border: none;
-  box-shadow: none;
+// 3D Demo Carousel Wrapper
+.demo-wrapper {
+  margin-top: 3.5rem; // Give breathing room below CTA buttons
+  width: 100%;
+  max-width: 560px;
+  overflow: visible; // Allow 3D rotated cards to extend beyond container bounds
 
-  canvas {
+  // ── Strip all chrome from the embedded demo ──────────────────────────
+  ::ng-deep .demo-section {
+    min-height: unset;
+    padding: 0;
     background: transparent !important;
-    border: none;
-    border-radius: 0;
-    transition: all 0.3s ease;
-
-    // Ensure text rendering is crisp
-    image-rendering: -webkit-optimize-contrast;
-    image-rendering: crisp-edges;
-    text-rendering: optimizeLegibility;
   }
 
-  &:hover canvas {
-    transform: scale(1.05);
-
-    // Enhance glow effect on hover
-    filter: drop-shadow(0 0 20px rgba(38, 166, 154, 0.3));
+  // Hide the "Skills" title + subtitle — already in the Skills nav
+  ::ng-deep .demo-header {
+    display: none;
   }
 
-  // Add subtle ambient glow around the cube
-  &::before {
-    content: '';
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    width: 120%;
-    height: 120%;
-    background: radial-gradient(
-      circle,
-      rgba(38, 166, 154, 0.1) 0%,
-      rgba(38, 166, 154, 0.05) 30%,
-      transparent 70%
-    );
-    transform: translate(-50%, -50%);
-    pointer-events: none;
-    z-index: -1;
-    opacity: 0;
-    transition: opacity 0.3s ease;
+  // Override card size and layout for the home page (more compact)
+  ::ng-deep .carousel-card {
+    width: 240px !important;
+    height: 290px !important;
+    margin-left: -120px !important;
+    margin-top: -145px !important;
   }
 
-  &:hover::before {
-    opacity: 1;
+  ::ng-deep .card-inner {
+    padding: 1.5rem 1rem !important;
+  }
+
+  // Make the carousel scene a bit shorter to fit inside the hero
+  ::ng-deep .carousel-scene {
+    height: 290px !important;
+    overflow: visible; // Critical: lets perspective cards render outside bounds
+  }
+
+  // Ensure inner carousel is also overflow visible for 3D perspective
+  ::ng-deep .carousel {
+    overflow: visible;
   }
 }
 
@@ -172,8 +237,9 @@
 
 .profile-image {
   position: relative;
-  width: 400px;
-  height: 90vh;
+  width: 480px;
+  height: 100vh;
+  margin-left: 5rem;
   // COMPLETE transparency - no background, borders, or shadows on container
   background: none !important;
   border: none !important;
@@ -266,59 +332,6 @@
   }
 }
 
-// Social Media Overlay
-.social-overlay {
-  position: absolute;
-  right: -60px;
-  top: 50%;
-  transform: translateY(-50%);
-  z-index: 4;
-}
-
-.social-icons {
-  position: relative;
-  width: 150px;
-  height: 280px;
-}
-
-.social-icon {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  width: 48px;
-  height: 48px;
-  margin-left: -24px;
-  margin-top: -24px;
-  background: rgba(38, 166, 154, 0.1);
-  border: 2px solid var(--secondary-color);
-  border-radius: 50%;
-  color: var(--secondary-color);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  transition: all 0.3s ease;
-  backdrop-filter: blur(10px);
-  text-decoration: none;
-
-  &:hover {
-    background: var(--secondary-color);
-    color: white;
-    transform: scale(1.2);
-    box-shadow: 0 8px 25px rgba(38, 166, 154, 0.4);
-    border-color: white;
-
-    svg {
-      filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.2));
-    }
-  }
-
-  svg {
-    width: 24px;
-    height: 24px;
-    transition: all 0.3s ease;
-  }
-}
-
 // Responsive Design
 @media (max-width: 1200px) {
   .hero-content {
@@ -326,37 +339,18 @@
   }
 
   .profile-image {
-    width: 350px;
-    height: 70vh;
-  }
-
-  .social-overlay {
-    right: -40px;
-  }
-
-  .social-icons {
-    width: 240px;
-    height: 240px;
+    width: 403px;
+    margin-left: 4rem;
   }
 }
 
 @media (max-width: 1024px) {
   .hero-content {
-    grid-template-columns: 1fr;
     gap: 4rem;
-    text-align: center;
   }
 
   .hero-text {
-    @apply text-center;
-    order: 2;
-    max-width: 100%;
-    align-items: center;
     padding-top: 1rem;
-  }
-
-  .hero-visual {
-    order: 1;
   }
 
   .hero-greeting .greeting-title {
@@ -368,27 +362,12 @@
   }
 
   .profile-image {
-    width: 300px;
-    height: 70vh;
+    width: 345px;
+    margin-left: 3rem;
   }
 
-  .social-overlay {
-    position: static;
-    transform: none;
-    margin-top: 2rem;
-    display: flex;
-    justify-content: center;
-  }
-
-  .social-icons {
-    width: 340px;
-    height: 170px;
-  }
-
-  .cube-container {
-    width: 280px;
-    height: 280px;
-    margin: 2rem auto;
+  .demo-wrapper ::ng-deep .carousel-scene {
+    height: 300px;
   }
 }
 
@@ -414,31 +393,12 @@
   }
 
   .profile-image {
-    width: 280px;
-    height: 70vh;
+    width: 322px;
+    margin-left: 2rem;
   }
 
-  .social-icons {
-    width: 290px;
-    height: 140px;
-  }
-
-  .social-icon {
-    width: 40px;
-    height: 40px;
-    margin-left: -20px;
-    margin-top: -20px;
-
-    svg {
-      width: 20px;
-      height: 20px;
-    }
-  }
-
-  .cube-container {
-    width: 240px;
-    height: 240px;
-    margin: 1.5rem auto;
+  .demo-wrapper ::ng-deep .carousel-scene {
+    height: 260px;
   }
 
   .floating-element {
@@ -452,7 +412,7 @@
   }
 
   .hero-content {
-    gap: 2rem;
+    gap: 1.5rem;
   }
 
   .hero-text {
@@ -460,39 +420,20 @@
   }
 
   .hero-greeting .greeting-title {
-    font-size: 1.75rem;
+    font-size: 1.5rem;
   }
 
   .hero-subtitle {
-    font-size: 0.9rem;
+    font-size: 0.85rem;
   }
 
   .profile-image {
-    width: 240px;
-    height: 70vh;
+    width: 210px;
+    margin-left: 1rem;
   }
 
-  .social-icons {
-    width: 240px;
-    height: 120px;
-  }
-
-  .social-icon {
-    width: 36px;
-    height: 36px;
-    margin-left: -18px;
-    margin-top: -18px;
-
-    svg {
-      width: 18px;
-      height: 18px;
-    }
-  }
-
-  .cube-container {
-    width: 200px;
-    height: 200px;
-    margin: 1rem auto;
+  .demo-wrapper ::ng-deep .carousel-scene {
+    height: 220px;
   }
 }
 

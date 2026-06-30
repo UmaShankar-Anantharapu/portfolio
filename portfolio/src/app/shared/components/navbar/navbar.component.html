@@ -1,15 +1,13 @@
 <nav class="navbar" [attr.data-theme]="currentTheme">
   <div class="nav-container">
     <div class="nav-brand">
-      <h1 class="usa-logo">USA</h1>
-      <span class="logo-subtitle">Uma Shankar Anantharapu</span>
+      <a routerLink="/" class="logo-link">
+        <span class="logo-text">PORTFOLIO</span>
+      </a>
     </div>
     <div class="nav-menu">
-      <a routerLink="/" class="nav-link" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}">Home</a>
-      <a routerLink="/about" class="nav-link" routerLinkActive="active">About</a>
-      <a routerLink="/projects" class="nav-link" routerLinkActive="active">Projects</a>
-      <a routerLink="/skills" class="nav-link" routerLinkActive="active">Skills</a>
-      <a routerLink="/contact" class="nav-link" routerLinkActive="active">Contact</a>
+      <a routerLink="/work" class="nav-link" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}">Work</a>
+      <a routerLink="/about" class="nav-link" routerLinkActive="active">About Me</a>
       <a href="/assets/uma-shankar-resume.pdf" download="Uma-Shankar-Resume.pdf" class="download-resume-btn">
         <svg class="download-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
           <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>

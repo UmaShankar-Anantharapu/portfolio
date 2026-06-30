@@ -46,45 +46,31 @@
 
 .nav-brand {
   display: flex;
-  flex-direction: column;
-  align-items: flex-start;
+  align-items: center;
 }
 
-.usa-logo {
-  font-family: 'Orbitron', sans-serif;
-  color: var(--secondary-color);
-  margin: 0;
-  font-size: 2rem;
-  font-weight: 700;
-  letter-spacing: 0.1em;
-  text-shadow: 0 0 10px rgba(38, 166, 154, 0.3);
-  transition: all 0.3s ease;
+.logo-link {
+  display: flex;
+  align-items: center;
+  text-decoration: none;
+  transition: transform 0.3s ease;
 
   &:hover {
-    text-shadow: 0 0 20px rgba(38, 166, 154, 0.6);
-    transform: scale(1.05);
+    transform: scale(1.04);
   }
 }
 
-.logo-subtitle {
-  font-family: 'Inter', sans-serif;
-  color: var(--navbar-text-color, var(--text-color-secondary));
-  font-size: 0.75rem;
-  font-weight: 400;
-  margin-top: -2px;
-  opacity: 0.8;
-  letter-spacing: 0.05em;
-  transition: color 0.3s ease;
+.logo-text {
+  font-family: 'Orbitron', sans-serif;
+  font-size: 1.1rem;
+  font-weight: 700;
+  letter-spacing: 3px;
+  color: var(--secondary-color);
+  text-shadow: 0 2px 8px rgba(38, 166, 154, 0.35);
+  transition: text-shadow 0.3s ease;
 
-  // Enhanced contrast for light theme
-  .navbar[data-theme="light"] & {
-    opacity: 0.7;
-    color: var(--text-color-secondary);
-  }
-
-  .navbar[data-theme="dark"] & {
-    opacity: 0.8;
-    color: var(--text-color-secondary);
+  .logo-link:hover & {
+    text-shadow: 0 2px 12px rgba(38, 166, 154, 0.55);
   }
 }
 
@@ -282,12 +268,9 @@
     padding: 0 1rem;
   }
 
-  .usa-logo {
-    font-size: 1.5rem;
-  }
-
-  .logo-subtitle {
-    font-size: 0.65rem;
+  .logo-text {
+    font-size: 0.95rem;
+    letter-spacing: 2px;
   }
 
   .nav-menu {
@@ -295,11 +278,6 @@
   }
 
   .nav-link {
-    font-size: 0.9rem;
-  }
-
-  .hire-me-btn {
-    padding: 0.5rem 1rem;
     font-size: 0.9rem;
   }
 
@@ -320,12 +298,9 @@
     padding: 0 0.5rem;
   }
 
-  .usa-logo {
-    font-size: 1.25rem;
-  }
-
-  .logo-subtitle {
-    display: none;
+  .logo-text {
+    font-size: 0.85rem;
+    letter-spacing: 1.5px;
   }
 
   .nav-menu {
@@ -333,11 +308,6 @@
   }
 
   .nav-link {
-    font-size: 0.8rem;
-  }
-
-  .hire-me-btn {
-    padding: 0.4rem 0.8rem;
     font-size: 0.8rem;
   }
 

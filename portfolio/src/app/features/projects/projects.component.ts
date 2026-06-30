@@ -42,6 +42,40 @@ export class ProjectsComponent implements OnInit, AfterViewInit, OnDestroy {
 
   readonly projects: readonly Project[] = [
     {
+      id: 'atlas',
+      title: 'ATLAS',
+      company: 'Deloitte',
+      description: 'Enterprise platform modernization with Micro Frontend architecture and Angular 16 to 19 upgrade across 50+ modules.',
+      angularVersion: 'Angular 19',
+      technologies: ['Angular', 'TypeScript', 'RxJS', 'Micro Frontend', 'Module Federation', 'Dell Design System', 'Webpack'],
+      category: 'Enterprise',
+      size: 'large',
+      keyFeatures: ['Angular 16→19 Upgrade', 'Micro Frontend Architecture', 'Dell Design System', 'Zero-downtime Migration'],
+      fullDescription: 'Spearheaded the Angular 16 to 19 upgrade across 50+ modules, ensuring zero downtime and full backward compatibility. Designed and implemented Micro Frontend architecture, decomposing a monolithic application into independently deployable modules. Built scalable UI components using Dell Design System, ensuring consistent UX across the enterprise platform.',
+      myRole: 'Senior Frontend Engineer - Spearheaded Angular version upgrades, designed Micro Frontend architecture, built enterprise design system components, and coordinated with cross-functional teams in an Agile environment.',
+      duration: '6 months',
+      teamSize: 8,
+      challenges: ['Multi-module upgrade coordination', 'Micro Frontend decomposition strategy', 'Zero-downtime migration across 50+ modules', 'Enterprise design system integration at scale'],
+      achievements: ['Upgraded 50+ modules with zero downtime', 'Implemented Micro Frontend architecture', 'Built scalable Dell Design System components', 'Delivered features aligned with enterprise roadmap']
+    },
+    {
+      id: 'fulfillment-engine',
+      title: 'Fulfillment Engine',
+      company: 'Deloitte',
+      description: 'Enterprise fulfillment platform with 20+ feature enhancements and production bug resolution using Dell Design System.',
+      angularVersion: 'Angular',
+      technologies: ['Angular', 'TypeScript', 'Dell Design System', 'RxJS', 'Material Design'],
+      category: 'Enterprise',
+      size: 'medium',
+      keyFeatures: ['Feature Enhancement', 'Bug Resolution', 'Design System', 'Platform Stability'],
+      fullDescription: 'Delivered 20+ feature enhancements and resolved critical production bugs, improving application stability and reliability. Developed new features and pages using Dell Design System, maintaining consistent UI/UX across the platform.',
+      myRole: 'Frontend Engineer - Delivered feature enhancements, resolved critical production bugs, and implemented new pages using Dell Design System for consistent enterprise UX.',
+      duration: '4 months',
+      teamSize: 5,
+      challenges: ['Production bug triage and resolution', 'Feature implementation at enterprise scale', 'Design system consistency across features', 'Stability improvements under timeline constraints'],
+      achievements: ['Delivered 20+ feature enhancements', 'Resolved critical production bugs', 'Improved application stability and reliability', 'Maintained consistent UI/UX with Dell Design System']
+    },
+    {
       id: 'celeste',
       title: 'Celeste',
       company: 'Greenko Group',
@@ -154,7 +188,7 @@ export class ProjectsComponent implements OnInit, AfterViewInit, OnDestroy {
     {
       id: 'photoshooto',
       title: 'Photoshooto',
-      company: 'Zinovia',
+      company: 'Sree Tech Tammina',
       description: 'Photography portfolio and booking platform created with Angular 10. Features image galleries, booking system, and photographer portfolio management.',
       angularVersion: 'Angular 10',
       technologies: ['Angular', 'JavaScript', 'SASS', 'jQuery', 'PHP', 'MySQL'],

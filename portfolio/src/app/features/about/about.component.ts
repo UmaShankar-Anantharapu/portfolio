@@ -18,7 +18,6 @@ import { takeUntil } from 'rxjs/operators';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 
-// Register GSAP plugins only in browser
 if (typeof window !== 'undefined') {
   gsap.registerPlugin(ScrollTrigger);
 }
@@ -31,19 +30,6 @@ interface StatCard {
   readonly action?: string;
 }
 
-interface WorkExperience {
-  readonly company: string;
-  readonly duration: string;
-  readonly startDate: string;
-  readonly endDate: string;
-  readonly position: string;
-  readonly keyProjects: readonly string[];
-  readonly technologies: readonly string[];
-  readonly icon: string;
-  readonly logoUrl: string;
-  readonly isExpanded?: boolean;
-}
-
 @Component({
   selector: 'app-about',
   templateUrl: './about.component.html',
@@ -54,7 +40,6 @@ export class AboutComponent implements OnInit, AfterViewInit, OnDestroy {
   @ViewChild('statsContainer', { static: false }) statsContainer!: ElementRef;
   @ViewChild('aboutText', { static: false }) aboutText!: ElementRef;
   @ViewChild('voiceButton', { static: false }) voiceButton!: ElementRef;
-  @ViewChild('timelineContainer', { static: false }) timelineContainer!: ElementRef;
 
   private readonly destroy$ = new Subject<void>();
   private animationFrameId?: number;
@@ -65,7 +50,6 @@ export class AboutComponent implements OnInit, AfterViewInit, OnDestroy {
   speechSynthesis?: SpeechSynthesis;
   currentUtterance?: SpeechSynthesisUtterance;
 
-  // Readonly stats array for better performance
   readonly stats: readonly StatCard[] = [
     {
       number: '6+',
@@ -74,88 +58,20 @@ export class AboutComponent implements OnInit, AfterViewInit, OnDestroy {
       clickable: false
     },
     {
-      number: '6+',
+      number: '9+',
       label: 'Projects Completed',
       icon: '🚀',
       clickable: true,
-      action: 'projects'
+      action: 'work'
     },
     {
       number: '4',
       label: 'Companies Worked With',
       icon: '🏢',
       clickable: true,
-      action: 'projects'
+      action: 'work'
     }
   ] as const;
-
-  // Work experience timeline data with accordion state management
-  workExperience: WorkExperience[] = [
-    {
-      company: 'Greenko Group',
-      duration: 'Dec 2024 - Present',
-      startDate: 'Dec 2024',
-      endDate: 'Present',
-      position: 'Senior Software Engineer',
-      keyProjects: [
-        'Renewable Energy Dashboard',
-        'Real-time Monitoring System',
-        'Performance Analytics Platform'
-      ],
-      technologies: ['Angular', 'TypeScript', 'RxJS', 'Highcharts', 'Azure'],
-      icon: '🌱',
-      logoUrl: 'https://greenkogroup.com/images/new-logo.svg',
-      isExpanded: false
-    },
-    {
-      company: 'Brane Enterprises',
-      duration: 'Dec 2022 - Nov 2024',
-      startDate: 'Dec 2022',
-      endDate: 'Nov 2024',
-      position: 'Software Engineer',
-      keyProjects: [
-        'Celeste - Enterprise Application',
-        'IOT Dashboard Development',
-        'Micro Frontend Architecture'
-      ],
-      technologies: ['Angular', 'TypeScript', 'Micro Frontends', 'AG-Grid', 'Three.js'],
-      icon: '🚀',
-      logoUrl: 'assets/images/logos/brane-logo.svg',
-      isExpanded: false
-    },
-    {
-      company: 'Tech Tammina',
-      duration: 'Oct 2021 - Dec 2022',
-      startDate: 'Oct 2021',
-      endDate: 'Dec 2022',
-      position: 'Frontend Developer',
-      keyProjects: [
-        'E-commerce Platform',
-        'Customer Management System',
-        'Responsive Web Applications'
-      ],
-      technologies: ['Angular', 'JavaScript', 'Bootstrap', 'REST APIs', 'Git'],
-      icon: '💻',
-      logoUrl: 'assets/images/logos/tech-tammina-logo.svg',
-      isExpanded: false
-    },
-    {
-      company: 'Zino Technologies',
-      duration: 'Aug 2019 - Sep 2021',
-      startDate: 'Aug 2019',
-      endDate: 'Sep 2021',
-      position: 'Junior Frontend Developer',
-      keyProjects: [
-        'Corporate Website Development',
-        'UI/UX Implementation',
-        'Cross-browser Compatibility'
-      ],
-      technologies: ['HTML5', 'CSS3', 'JavaScript', 'jQuery', 'SASS'],
-      icon: '🎯',
-      logoUrl: 'https://zinotechnologies.com/images/logo-wide.png',
-      isExpanded: false
-    }
-  ];
 
   // Optimized content for voice narration
   private readonly aboutContent = `I'm a Software Engineer with 6 years of experience in Angular frontend development,
@@ -195,7 +111,6 @@ export class AboutComponent implements OnInit, AfterViewInit, OnDestroy {
       this.animationFrameId = requestAnimationFrame(() => {
         this.initScrollTriggerAnimations();
         this.initHoverEffects();
-        this.initTimelineAnimations();
       });
     }
   }
@@ -217,40 +132,8 @@ export class AboutComponent implements OnInit, AfterViewInit, OnDestroy {
   onStatCardClick(stat: StatCard): void {
     if (!stat.clickable || !stat.action) return;
 
-    if (stat.action === 'projects') {
-      this.scrollToProjects();
-    }
-  }
-
-  // Optimized scroll to projects section
-  private scrollToProjects(): void {
-    if (!isPlatformBrowser(this.platformId)) return;
-
-    // Try to find projects section in current page first
-    const projectsSection = document.querySelector('#projects');
-
-    if (projectsSection) {
-      // Smooth scroll to projects section
-      projectsSection.scrollIntoView({
-        behavior: 'smooth',
-        block: 'start',
-        inline: 'nearest'
-      });
-    } else {
-      // Navigate to home page with projects fragment
-      this.router.navigate(['/'], { fragment: 'projects' }).then(() => {
-        // Wait for navigation and then scroll
-        setTimeout(() => {
-          const projectsElement = document.querySelector('#projects');
-          if (projectsElement) {
-            projectsElement.scrollIntoView({
-              behavior: 'smooth',
-              block: 'start',
-              inline: 'nearest'
-            });
-          }
-        }, 100);
-      });
+    if (stat.action === 'work') {
+      this.router.navigate(['/work']);
     }
   }
 
@@ -375,70 +258,6 @@ export class AboutComponent implements OnInit, AfterViewInit, OnDestroy {
       });
 
       this.scrollTriggers.push(textScrollTrigger);
-    }
-  }
-
-  private initTimelineAnimations(): void {
-    if (!this.timelineContainer?.nativeElement) return;
-
-    // Animate timeline steps with staggered fade in effect
-    const timelineSteps = this.timelineContainer.nativeElement.querySelectorAll('.timeline-step');
-
-    if (timelineSteps.length > 0) {
-      gsap.set(timelineSteps, {
-        opacity: 0,
-        y: 50,
-        force3D: true
-      });
-
-      const timelineScrollTrigger = ScrollTrigger.create({
-        trigger: this.timelineContainer.nativeElement,
-        start: 'top 80%',
-        end: 'bottom 20%',
-        toggleActions: 'play none none reverse',
-        onEnter: () => {
-          gsap.to(timelineSteps, {
-            opacity: 1,
-            y: 0,
-            duration: 0.8,
-            stagger: 0.2, // Reduced stagger for better flow
-            ease: 'power2.out',
-            force3D: true
-          });
-        },
-        onLeave: () => {
-          gsap.to(timelineSteps, {
-            opacity: 0,
-            y: -50,
-            duration: 0.6,
-            stagger: 0.1,
-            ease: 'power2.in',
-            force3D: true
-          });
-        },
-        onEnterBack: () => {
-          gsap.to(timelineSteps, {
-            opacity: 1,
-            y: 0,
-            duration: 0.8,
-            stagger: 0.2,
-            ease: 'power2.out',
-            force3D: true
-          });
-        },
-        onLeaveBack: () => {
-          gsap.to(timelineSteps, {
-            opacity: 0,
-            y: 50,
-            duration: 0.6,
-            stagger: 0.1,
-            ease: 'power2.in',
-            force3D: true
-          });
-        }
-      });
-
-      this.scrollTriggers.push(timelineScrollTrigger);
     }
   }
 
@@ -639,114 +458,10 @@ export class AboutComponent implements OnInit, AfterViewInit, OnDestroy {
     if (this.voiceButton?.nativeElement) {
       gsap.killTweensOf(this.voiceButton.nativeElement);
     }
-
-    if (this.timelineContainer?.nativeElement) {
-      gsap.killTweensOf(this.timelineContainer.nativeElement.querySelectorAll('.mat-step'));
-    }
   }
 
   // Track by function for ngFor performance optimization
   trackByStatIndex(index: number, stat: StatCard): string {
     return `${stat.number}-${stat.label}`;
-  }
-
-  // Track by function for work experience timeline
-  trackByWorkExperience(index: number, work: WorkExperience): string {
-    return `${work.company}-${work.startDate}`;
-  }
-
-  // Toggle accordion state for work experience
-  toggleWorkExperience(index: number, event?: Event): void {
-    if (!isPlatformBrowser(this.platformId)) return;
-
-    // Prevent default for keyboard events
-    if (event && event instanceof KeyboardEvent) {
-      event.preventDefault();
-    }
-
-    const experience = this.workExperience[index];
-    const wasExpanded = experience.isExpanded;
-
-    // Update state
-    this.workExperience[index] = {
-      ...experience,
-      isExpanded: !wasExpanded
-    };
-
-    // Animate the content with GSAP
-    this.animateAccordionContent(index, !wasExpanded);
-
-    // Add subtle haptic feedback for mobile devices
-    if ('vibrate' in navigator && !wasExpanded) {
-      navigator.vibrate(50);
-    }
-
-    // Trigger change detection for OnPush strategy
-    this.cdr.markForCheck();
-  }
-
-  // Animate accordion content with GSAP
-  private animateAccordionContent(index: number, isExpanding: boolean): void {
-    if (!isPlatformBrowser(this.platformId)) return;
-
-    const timelineSteps = this.timelineContainer?.nativeElement?.querySelectorAll('.timeline-step');
-    if (!timelineSteps || !timelineSteps[index]) return;
-
-    const contentElement = timelineSteps[index].querySelector('.step-content') as HTMLElement;
-    if (!contentElement) return;
-
-    if (isExpanding) {
-      // Show the element first
-      contentElement.style.display = 'block';
-
-      // Get the natural height
-      const naturalHeight = contentElement.scrollHeight;
-
-      // Expanding animation
-      gsap.fromTo(contentElement,
-        {
-          height: 0,
-          opacity: 0,
-          y: -20,
-          force3D: true
-        },
-        {
-          height: naturalHeight,
-          opacity: 1,
-          y: 0,
-          duration: 0.5,
-          ease: 'power2.out',
-          force3D: true,
-          onComplete: () => {
-            // Set height to auto after animation for responsive behavior
-            contentElement.style.height = 'auto';
-          }
-        }
-      );
-    } else {
-      // Get current height before collapsing
-      const currentHeight = contentElement.offsetHeight;
-
-      // Collapsing animation
-      gsap.fromTo(contentElement,
-        {
-          height: currentHeight,
-          opacity: 1,
-          y: 0,
-          force3D: true
-        },
-        {
-          height: 0,
-          opacity: 0,
-          y: -20,
-          duration: 0.3,
-          ease: 'power2.in',
-          force3D: true,
-          onComplete: () => {
-            contentElement.style.display = 'none';
-          }
-        }
-      );
-    }
   }
 }

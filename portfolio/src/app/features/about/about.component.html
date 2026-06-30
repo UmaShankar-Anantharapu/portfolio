@@ -1,6 +1,5 @@
 <section id="about" class="about-section" role="main" aria-labelledby="about-title">
   <div class="container">
-    <!-- About Heading -->
     <header class="about-header">
       <h1 id="about-title" class="about-title">About Me</h1>
     </header>
@@ -30,21 +29,6 @@
     <!-- About Content -->
     <div class="about-content">
       <div class="about-text" #aboutText role="region" aria-label="About me content">
-        <!-- Voice Narration Button -->
-        <div class="voice-controls">
-          <button
-            #voiceButton
-            type="button"
-            class="voice-button"
-            (click)="toggleVoiceNarration()"
-            [class.active]="isNarrating"
-            [attr.aria-label]="isNarrating ? 'Stop voice narration' : 'Start voice narration'"
-            [attr.aria-pressed]="isNarrating">
-            <span class="voice-icon" aria-hidden="true">{{ isNarrating ? '🔊' : '🎤' }}</span>
-            <span class="voice-text">{{ isNarrating ? 'Stop Narration' : 'Listen to About' }}</span>
-          </button>
-        </div>
-
         <p class="about-paragraph">
           I'm a Software Engineer with 6 years of experience in Angular frontend development,
           specializing in Micro Frontend architecture. Throughout my career, I've had the
@@ -65,122 +49,55 @@
           like Celeste and IOT Dashboard, where I've implemented advanced features such as
           real-time data visualization, interactive dashboards, and performance optimization.
         </p>
+
+        <!-- Download Resume -->
+        <div class="resume-download">
+          <a href="/assets/uma-shankar-resume.pdf" download="Uma-Shankar-Resume.pdf" class="download-btn">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+              <polyline points="7 10 12 15 17 10"></polyline>
+              <line x1="12" y1="15" x2="12" y2="3"></line>
+            </svg>
+            Download Resume
+          </a>
+        </div>
       </div>
 
-      <!-- Work Experience Timeline -->
-      <div class="timeline-section" #timelineContainer role="region" aria-labelledby="timeline-title">
-        <h3 id="timeline-title" class="timeline-title">Professional Journey</h3>
-        <div class="timeline-container">
-          <div class="experience-accordion">
-            <div
-              *ngFor="let experience of workExperience; let i = index; trackBy: trackByWorkExperience"
-              class="timeline-step"
-              [class.expanded]="experience.isExpanded">
-
-              <!-- Accordion Header -->
-              <div
-                class="step-header"
-                (click)="toggleWorkExperience(i)"
-                (keydown.enter)="toggleWorkExperience(i, $event)"
-                (keydown.space)="toggleWorkExperience(i, $event)"
-                role="button"
-                tabindex="0"
-                [attr.aria-expanded]="experience.isExpanded"
-                [attr.aria-controls]="'content-' + i"
-                [attr.aria-label]="'Toggle ' + experience.company + ' details. Currently ' + (experience.isExpanded ? 'expanded' : 'collapsed')">
-
-                <div class="step-number">{{ i + 1 }}</div>
-
-                <div class="company-logo">
-                  <img
-                    [src]="experience.logoUrl"
-                    [alt]="experience.company + ' logo'"
-                    class="logo-image"
-                    loading="lazy"
-                    onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
-                  <div class="logo-fallback">
-                    {{ experience.company.charAt(0) }}
-                  </div>
-                </div>
-
-                <div class="company-info">
-                  <h4 class="company-name">{{ experience.company }}</h4>
-                  <span class="company-duration">{{ experience.duration }}</span>
-                </div>
-
-                <div class="step-controls">
-                  <button
-                    *ngIf="!experience.isExpanded"
-                    class="edit-icon"
-                    type="button"
-                    [attr.aria-label]="'Edit ' + experience.company + ' details'"
-                    tabindex="-1">
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                      <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path>
-                      <path d="m18.5 2.5 3 3L12 15l-4 1 1-4 9.5-9.5z"></path>
-                    </svg>
-                  </button>
-
-                  <div class="expand-icon" [class.rotated]="experience.isExpanded">
-                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                      <polyline points="6,9 12,15 18,9"></polyline>
-                    </svg>
-                  </div>
-                </div>
-              </div>
-
-              <!-- Accordion Content -->
-              <div
-                class="step-content"
-                [id]="'content-' + i"
-                [attr.aria-hidden]="!experience.isExpanded"
-                [style.display]="experience.isExpanded ? 'block' : 'none'">
-
-                <div class="position-info">
-                  <h5 class="position-title">{{ experience.position }}</h5>
-                </div>
-
-                <div class="projects-section">
-                  <h6 class="projects-title">Key Projects</h6>
-                  <ul class="projects-list">
-                    <li
-                      *ngFor="let project of experience.keyProjects; let j = index"
-                      class="project-item">
-                      {{ project }}
-                    </li>
-                  </ul>
-                </div>
-
-                <div class="technologies-section">
-                  <h6 class="technologies-title">Technologies</h6>
-                  <div class="technologies-list">
-                    <span
-                      *ngFor="let tech of experience.technologies; let k = index"
-                      class="tech-tag">
-                      {{ tech }}
-                    </span>
-                  </div>
-                </div>
-              </div>
-            </div>
+      <!-- Education Section -->
+      <div class="education-section">
+        <h3 class="section-title">Education</h3>
+        <div class="education-card">
+          <div class="edu-icon">🎓</div>
+          <div class="edu-details">
+            <h4 class="edu-degree">Bachelor of Technology in Civil Engineering</h4>
+            <p class="edu-school">Kakatiya University, Warangal</p>
+            <span class="edu-year">2015 – 2019</span>
           </div>
         </div>
       </div>
 
-      <!-- Skills Highlight -->
-      <!-- <aside class="skills-highlight" role="complementary" aria-labelledby="skills-title">
-        <h3 id="skills-title" class="skills-title">Core Expertise</h3>
-        <div class="skills-list" role="list">
-          <span class="skill-tag" role="listitem">Angular</span>
-          <span class="skill-tag" role="listitem">TypeScript</span>
-          <span class="skill-tag" role="listitem">RxJS</span>
-          <span class="skill-tag" role="listitem">Micro Frontends</span>
-          <span class="skill-tag" role="listitem">Highcharts</span>
-          <span class="skill-tag" role="listitem">AG-Grid</span>
-          <span class="skill-tag" role="listitem">Three.js</span>
-          <span class="skill-tag" role="listitem">GSAP</span>
+      <!-- Personal Interests -->
+      <div class="interests-section">
+        <h3 class="section-title">Beyond Code</h3>
+        <div class="interests-grid">
+          <div class="interest-item">
+            <span class="interest-icon">🎮</span>
+            <span class="interest-text">Gaming</span>
+          </div>
+          <div class="interest-item">
+            <span class="interest-icon">📷</span>
+            <span class="interest-text">Photography</span>
+          </div>
+          <div class="interest-item">
+            <span class="interest-icon">📚</span>
+            <span class="interest-text">Reading</span>
+          </div>
+          <div class="interest-item">
+            <span class="interest-icon">🎵</span>
+            <span class="interest-text">Music</span>
+          </div>
         </div>
-      </aside> -->
+      </div>
     </div>
   </div>
 </section>

@@ -1,5 +1,6 @@
-import { Component, OnInit, AfterViewInit, ViewChild, ElementRef, OnDestroy, CUSTOM_ELEMENTS_SCHEMA } from '@angular/core';
+import { Component, OnInit, AfterViewInit, ViewChild, ElementRef, OnDestroy, CUSTOM_ELEMENTS_SCHEMA, Renderer2 } from '@angular/core';
 import { CommonModule } from '@angular/common';
+import { Router, RouterModule } from '@angular/router';
 import { Observable } from 'rxjs';
 import { MatDialog, MatDialogModule } from '@angular/material/dialog';
 import { MatButtonModule } from '@angular/material/button';
@@ -7,9 +8,9 @@ import { MatIconModule } from '@angular/material/icon';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { ThemeService } from '../../core/services/theme.service';
-import { ThreejsCubeService } from '../../core/services/threejs-cube.service';
 import { PerformanceMonitorService } from '../../core/services/performance-monitor.service';
 import { TechnologyModalComponent, TechnologyModalData } from '../../shared/components/modals/technology-modal.component';
+import { DemoComponent } from '../demo/demo.component';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -18,64 +19,39 @@ gsap.registerPlugin(ScrollTrigger);
   standalone: true,
   imports: [
     CommonModule,
+    RouterModule,
     MatDialogModule,
     MatButtonModule,
-    MatIconModule
+    MatIconModule,
+    DemoComponent
   ],
   templateUrl: './home.component.html',
   styleUrl: './home.component.scss',
   schemas: [CUSTOM_ELEMENTS_SCHEMA]
 })
 export class HomeComponent implements OnInit, AfterViewInit, OnDestroy {
-  @ViewChild('cubeContainer') cubeContainer!: ElementRef;
+
   @ViewChild('profileImage') profileImage!: ElementRef;
   @ViewChild('profileContainer') profileContainer!: ElementRef;
   @ViewChild('heroGreeting') heroGreeting!: ElementRef;
   @ViewChild('heroSubtitle') heroSubtitle!: ElementRef;
   @ViewChild('typewriterText') typewriterText!: ElementRef;
   @ViewChild('cursor') cursor!: ElementRef;
-  @ViewChild('socialIcons') socialIcons!: ElementRef;
-  @ViewChild('socialOverlay') socialOverlay!: ElementRef;
-
   currentTheme$!: Observable<string>;
-
-  // Enhanced typewriter effect properties
-  typewriterTextContent = 'Software engineer with 6+ years in Angular frontend development';
+  private readonly typewriterPhrases = [
+    'Enterprise Angular Architect',
+    'Micro Frontend Specialist',
+    'UI Engineering Lead',
+    'Data Visualization Expert'
+  ];
+  private currentPhraseIndex = 0;
   private typewriterIndex = 0;
-  private typewriterSpeed = 80; // milliseconds per character
-  private eraseSpeed = 40; // milliseconds per character (faster erasing)
-  private pauseBeforeErase = 2000; // pause before starting to erase
-  private pauseBeforeType = 500; // pause before starting to type again
+  private typewriterSpeed = 80;
+  private eraseSpeed = 40;
+  private pauseBeforeErase = 2000;
+  private pauseBeforeType = 500;
   private isTyping = true;
   private typewriterTimeout: any;
-
-  socialLinks = [
-    {
-      name: 'Facebook',
-      url: 'https://facebook.com/umashankar.anantharapu',
-      icon: 'facebook'
-    },
-    {
-      name: 'Twitter',
-      url: 'https://twitter.com/umashankar_dev',
-      icon: 'twitter'
-    },
-    {
-      name: 'LinkedIn',
-      url: 'https://linkedin.com/in/umashankar-anantharapu',
-      icon: 'linkedin'
-    },
-    {
-      name: 'Instagram',
-      url: 'https://instagram.com/umashankar.dev',
-      icon: 'instagram'
-    },
-    {
-      name: 'GitHub',
-      url: 'https://github.com/umashankar-anantharapu',
-      icon: 'github'
-    }
-  ];
 
   private technologyData: { [key: string]: TechnologyModalData } = {
     'Angular': {
@@ -178,17 +154,24 @@ export class HomeComponent implements OnInit, AfterViewInit, OnDestroy {
 
   private componentLoadMeasure?: () => void;
 
+  private previousBodyOverflow: string = '';
+
   constructor(
     private themeService: ThemeService,
-    private threejsCubeService: ThreejsCubeService,
     private performanceMonitor: PerformanceMonitorService,
-    private dialog: MatDialog
+    private dialog: MatDialog,
+    private router: Router,
+    private renderer: Renderer2
   ) {}
 
   ngOnInit(): void {
     // Start performance monitoring
     this.componentLoadMeasure = this.performanceMonitor.measureComponentLoad('HomeComponent');
     this.currentTheme$ = this.themeService.currentTheme$;
+
+    // Prevent body scroll on home page
+    this.previousBodyOverflow = document.body.style.overflow;
+    this.renderer.setStyle(document.body, 'overflow', 'hidden');
   }
 
   ngAfterViewInit(): void {
@@ -197,9 +180,6 @@ export class HomeComponent implements OnInit, AfterViewInit, OnDestroy {
       this.initAnimations();
     }, 0);
 
-    setTimeout(() => {
-      this.initThreeJsCube();
-    }, 100);
 
     setTimeout(() => {
       this.initTypewriterEffect();
@@ -207,7 +187,6 @@ export class HomeComponent implements OnInit, AfterViewInit, OnDestroy {
 
     setTimeout(() => {
       this.initFloatingElements();
-      this.initSocialAnimations();
       // Complete performance measurement
       if (this.componentLoadMeasure) {
         this.componentLoadMeasure();
@@ -216,8 +195,8 @@ export class HomeComponent implements OnInit, AfterViewInit, OnDestroy {
   }
 
   ngOnDestroy(): void {
-    // Performance cleanup: Prevent memory leaks
-    this.threejsCubeService.destroy();
+    // Restore body overflow
+    this.renderer.setStyle(document.body, 'overflow', this.previousBodyOverflow);
 
     // Clean up typewriter timeout
     if (this.typewriterTimeout) {
@@ -264,25 +243,8 @@ export class HomeComponent implements OnInit, AfterViewInit, OnDestroy {
       "-=0.6"
     );
 
-    // Animate cube container
-    tl.fromTo(this.cubeContainer.nativeElement,
-      { opacity: 0, scale: 0.7, y: 30 },
-      {
-        opacity: 1,
-        scale: 1,
-        y: 0,
-        duration: 1,
-        ease: "back.out(1.7)"
-      },
-      "-=0.4"
-    );
   }
 
-  private initThreeJsCube(): void {
-    this.threejsCubeService.initCube(this.cubeContainer, (technology: string) => {
-      this.openTechnologyModal(technology);
-    });
-  }
 
   private initTypewriterEffect(): void {
     if (!this.typewriterText || !this.cursor) return;
@@ -310,27 +272,26 @@ export class HomeComponent implements OnInit, AfterViewInit, OnDestroy {
   }
 
   private typewriterCycle(): void {
+    const currentText = this.typewriterPhrases[this.currentPhraseIndex];
+
     if (this.isTyping) {
-      // Typing phase
-      if (this.typewriterIndex < this.typewriterTextContent.length) {
-        this.typewriterText.nativeElement.textContent += this.typewriterTextContent.charAt(this.typewriterIndex);
+      if (this.typewriterIndex < currentText.length) {
+        this.typewriterText.nativeElement.textContent += currentText.charAt(this.typewriterIndex);
         this.typewriterIndex++;
         this.typewriterTimeout = setTimeout(() => this.typewriterCycle(), this.typewriterSpeed);
       } else {
-        // Finished typing, pause before erasing
         this.typewriterTimeout = setTimeout(() => {
           this.isTyping = false;
           this.typewriterCycle();
         }, this.pauseBeforeErase);
       }
     } else {
-      // Erasing phase
       if (this.typewriterIndex > 0) {
         this.typewriterIndex--;
-        this.typewriterText.nativeElement.textContent = this.typewriterTextContent.substring(0, this.typewriterIndex);
+        this.typewriterText.nativeElement.textContent = currentText.substring(0, this.typewriterIndex);
         this.typewriterTimeout = setTimeout(() => this.typewriterCycle(), this.eraseSpeed);
       } else {
-        // Finished erasing, pause before typing again
+        this.currentPhraseIndex = (this.currentPhraseIndex + 1) % this.typewriterPhrases.length;
         this.typewriterTimeout = setTimeout(() => {
           this.isTyping = true;
           this.typewriterCycle();
@@ -364,62 +325,6 @@ export class HomeComponent implements OnInit, AfterViewInit, OnDestroy {
       yoyo: true,
       ease: "sine.inOut"
     });
-  }
-
-  private initSocialAnimations(): void {
-    // Enhanced social icons animation
-    const socialIconElements = this.socialIcons.nativeElement.querySelectorAll('.social-icon');
-
-    socialIconElements.forEach((icon: HTMLElement, index: number) => {
-      // Entrance animation with stagger
-      gsap.fromTo(icon,
-        {
-          opacity: 0,
-          scale: 0.5,
-          rotation: -180
-        },
-        {
-          opacity: 1,
-          scale: 1,
-          rotation: 0,
-          duration: 0.8,
-          delay: 2.5 + (index * 0.1),
-          ease: "back.out(1.7)"
-        }
-      );
-
-      // Enhanced hover effects
-      icon.addEventListener('mouseenter', () => {
-        gsap.to(icon, {
-          scale: 1.3,
-          rotation: 10,
-          duration: 0.3,
-          ease: "back.out(1.7)"
-        });
-      });
-
-      icon.addEventListener('mouseleave', () => {
-        gsap.to(icon, {
-          scale: 1,
-          rotation: 0,
-          duration: 0.3,
-          ease: "back.out(1.7)"
-        });
-      });
-    });
-  }
-
-  getSocialIconTransform(index: number): string {
-    // Calculate semi-circular positioning for social icons
-    const totalIcons = this.socialLinks.length;
-    const angleStep = 180 / (totalIcons - 1); // Spread across 180 degrees
-    const angle = (index * angleStep - 90) * (Math.PI / 180); // Convert to radians
-    const radius = 210; // Distance from center
-
-    const x = Math.cos(angle) * radius;
-    const y = Math.sin(angle) * radius;
-
-    return `translate(${x}px, ${y}px)`;
   }
 
   onImageError(event: Event): void {

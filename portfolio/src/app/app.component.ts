@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, NgZone } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { RouterOutlet } from '@angular/router';
 import { NavbarComponent } from './shared/components/navbar/navbar.component';
@@ -15,10 +15,13 @@ export class AppComponent implements OnInit {
   title = 'portfolio';
   showPreloader = true;
 
+  constructor(private ngZone: NgZone) {}
+
   ngOnInit(): void {
-    // Listen for preloader hidden event
     document.addEventListener('preloaderHidden', () => {
-      this.showPreloader = false;
+      this.ngZone.run(() => {
+        this.showPreloader = false;
+      });
     });
   }
 }

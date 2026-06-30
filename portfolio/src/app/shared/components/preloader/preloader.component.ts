@@ -410,7 +410,7 @@ export class PreloaderComponent implements OnInit, OnDestroy {
     // Hide preloader after 2 seconds
     this.hideTimeout = window.setTimeout(() => {
       this.hidePreloader();
-    }, 2000);
+    }, 1000);
   }
 
   private animateChartEntrance(): void {

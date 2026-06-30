@@ -6,9 +6,9 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 gsap.registerPlugin(ScrollTrigger);
 
 export interface CubeFace {
-  technology: string;
+  category: string;
+  skills: string[];
   color: string;
-  tooltip: string;
 }
 
 @Injectable({
@@ -28,6 +28,7 @@ export class ThreejsCubeService {
   private isRotating = true;
   private isVisible = true;
   private isHovering = false;
+  private isTooltipHovered = false;
   private lastTime = 0;
   private targetFPS = 60;
   private frameInterval = 1000 / this.targetFPS;
@@ -39,37 +40,38 @@ export class ThreejsCubeService {
   private autoRotationResumeTimeout?: number;
   private dragSensitivity = 0.005;
   private velocityDamping = 0.95;
+  private onTooltipNavigate: (() => void) | null = null;
 
   private faces: CubeFace[] = [
     {
-      technology: 'Highcharts',
-      color: '#7CB342',
-      tooltip: 'Advanced data visualization and charting library featuring interactive charts, real-time data binding, extensive customization options, and responsive design. Perfect for creating dashboards, analytics interfaces, and business intelligence applications with support for multiple chart types including line, bar, pie, scatter, and complex financial charts.'
+      category: 'Frontend',
+      skills: ['Angular 19', 'TypeScript', 'JavaScript', 'HTML5', 'CSS3', 'RxJS', 'NgRx', 'Tailwind CSS'],
+      color: '#26A69A'
     },
     {
-      technology: 'AG-Grid',
-      color: '#FF6F00',
-      tooltip: 'Enterprise-grade data grid component with advanced features including virtual scrolling, server-side data processing, column grouping, filtering, sorting, cell editing, and export capabilities. Optimized for handling large datasets with excellent performance and extensive customization options for complex data management interfaces.'
+      category: 'Data Visualization',
+      skills: ['Highcharts', 'AG-Grid', 'AG-Charts', 'FusionCharts', 'NGX-Charts', 'Gridster', 'Dell Design System'],
+      color: '#FF8F00'
     },
     {
-      technology: 'Three.js',
-      color: '#000000',
-      tooltip: 'Powerful 3D graphics library built on WebGL for creating immersive 3D experiences in web browsers. Enables development of interactive visualizations, games, architectural walkthroughs, and data representations with support for advanced lighting, materials, animations, and post-processing effects.'
+      category: 'Architecture',
+      skills: ['Micro Frontend', 'Module Federation', 'Monorepo', 'Component Libraries'],
+      color: '#7E57C2'
     },
     {
-      technology: 'Fabric.js/Konva.js',
-      color: '#9C27B0',
-      tooltip: 'Canvas manipulation libraries for creating interactive 2D graphics and drawing applications. Features include object manipulation, event handling, serialization, image filters, and animation capabilities. Ideal for building drawing tools, image editors, diagramming applications, and interactive graphics interfaces.'
+      category: 'Data Integration',
+      skills: ['REST APIs', 'GraphQL (Apollo Angular)', 'WebSocket', 'MQTT'],
+      color: '#42A5F5'
     },
     {
-      technology: 'Gridster',
-      color: '#1976D2',
-      tooltip: 'Dynamic dashboard layout management system enabling drag-and-drop widget functionality, responsive grid layouts, and user-customizable interfaces. Provides flexible positioning, resizing capabilities, and persistent layout configurations for creating interactive dashboards and personalized workspaces.'
+      category: 'Graphics & Canvas',
+      skills: ['Three.js', 'Fabric.js', 'Konva.js', 'Blender (GLTF)'],
+      color: '#EF5350'
     },
     {
-      technology: 'MFE Architecture',
-      color: '#FF5722',
-      tooltip: 'Micro Frontend architecture pattern for building scalable, maintainable enterprise applications. Enables independent development, deployment, and scaling of frontend modules, team autonomy, technology diversity, and improved fault isolation while maintaining consistent user experiences across large-scale applications.'
+      category: 'Build & CI/CD',
+      skills: ['Webpack', 'npm', 'Git', 'CI/CD pipelines', 'Docker'],
+      color: '#66BB6A'
     }
   ];
 
@@ -78,9 +80,10 @@ export class ThreejsCubeService {
     this.mouse = new THREE.Vector2();
   }
 
-  initCube(container: ElementRef, onFaceClick: (technology: string) => void): void {
+  initCube(container: ElementRef, onFaceClick: (technology: string) => void, onTooltipNavigate?: () => void): void {
     try {
       this.container = container;
+      this.onTooltipNavigate = onTooltipNavigate ?? null;
       this.setupScene();
       this.createCube();
       this.setupEventListeners(onFaceClick);
@@ -166,11 +169,11 @@ export class ThreejsCubeService {
 
   private createCube(): void {
     // Geometry - Optimized with fewer segments for better performance
-    const geometry = new THREE.BoxGeometry(5, 5, 5, 2, 2, 2);
+    const geometry = new THREE.BoxGeometry(6.075, 6.075, 6.075, 2, 2, 2);
 
     // Create materials with face labels for each face
     const materials = this.faces.map((face, index) => {
-      return this.createFaceMaterial(face.technology, index);
+      return this.createFaceMaterial(face.category, index);
     });
 
     // Create cube with labeled materials
@@ -207,7 +210,7 @@ export class ThreejsCubeService {
     this.scene.add(this.cube);
   }
 
-  private createFaceMaterial(technology: string, faceIndex: number): THREE.MeshBasicMaterial {
+  private createFaceMaterial(categoryName: string, faceIndex: number): THREE.MeshBasicMaterial {
     // Create canvas for face label
     const canvas = document.createElement('canvas');
     const canvasSize = 512; // Higher resolution for better text quality
@@ -243,10 +246,10 @@ export class ThreejsCubeService {
     const maxWidth = canvasSize * 0.85; // 85% of canvas width
     let fontSize = baseFontSize;
 
-    // Adjust font size for longer technology names
-    if (technology.length > 15) {
+    // Adjust font size for longer category names
+    if (categoryName.length > 15) {
       fontSize = 32;
-    } else if (technology.length > 10) {
+    } else if (categoryName.length > 10) {
       fontSize = 38;
     }
 
@@ -254,7 +257,7 @@ export class ThreejsCubeService {
     context.font = `bold ${fontSize}px 'Orbitron', sans-serif`;
 
     // Handle multi-line text for longer names
-    const words = technology.split(/[\s\/]/); // Split on spaces and forward slashes
+    const words = categoryName.split(/[\s\/&]/); // Split on spaces, slashes, and ampersands
     const lines: string[] = [];
     let currentLine = '';
 
@@ -370,7 +373,7 @@ export class ThreejsCubeService {
         }
 
         canvas.style.cursor = this.isDragging ? 'grabbing' : 'grab';
-        this.showTooltip(intersects[0], event);
+        this.showSkillsTooltip(intersects[0], event);
       } else {
         // Not hovering over cube
         if (this.isHovering && !this.isDragging) {
@@ -380,7 +383,7 @@ export class ThreejsCubeService {
         }
 
         canvas.style.cursor = 'default';
-        this.hideTooltip();
+        this.hideSkillsTooltip();
       }
     });
 
@@ -400,8 +403,8 @@ export class ThreejsCubeService {
         this.previousMousePosition.y = event.clientY;
         canvas.style.cursor = 'grabbing';
 
-        // Hide tooltip while dragging
-        this.hideTooltip();
+        // Hide skills tooltip while dragging
+        this.hideSkillsTooltip();
 
         // Prevent text selection while dragging
         event.preventDefault();
@@ -434,20 +437,26 @@ export class ThreejsCubeService {
       const intersects = this.raycaster.intersectObject(this.cube);
 
       if (intersects.length > 0) {
-        // Use the same logic as showTooltip for consistency
-        const triangleFaceIndex = intersects[0].faceIndex!;
-        const materialIndex = Math.floor(triangleFaceIndex / 2);
+        const faceIndex = intersects[0].faceIndex!;
+        const materialIndex = this.getMaterialIndex(faceIndex);
+        const face = this.faces[materialIndex];
 
-        // The material index directly corresponds to our faces array
-        const technology = this.faces[materialIndex]?.technology;
-        if (technology) {
-          onFaceClick(technology);
+        if (face) {
+          onFaceClick(face.category);
         }
       }
     });
 
     // Mouse leave canvas - ensure we reset states
-    canvas.addEventListener('mouseleave', () => {
+    canvas.addEventListener('mouseleave', (event) => {
+      const relatedTarget = event.relatedTarget as HTMLElement | null;
+      const movingToTooltip = relatedTarget?.id === 'cube-tooltip' || relatedTarget?.closest?.('#cube-tooltip');
+
+      if (movingToTooltip) {
+        // Moving to tooltip - keep everything as-is
+        return;
+      }
+
       if (this.isDragging) {
         this.isDragging = false;
         this.scheduleAutoRotationResume();
@@ -461,7 +470,7 @@ export class ThreejsCubeService {
         this.resetWireframeGlow();
       }
 
-      this.hideTooltip();
+      this.hideSkillsTooltip();
       canvas.style.cursor = 'default';
     });
 
@@ -516,120 +525,132 @@ export class ThreejsCubeService {
     }
   }
 
-  private showTooltip(intersect: THREE.Intersection, event: MouseEvent): void {
-    // Three.js BoxGeometry face order: [+X, -X, +Y, -Y, +Z, -Z]
-    // Each face has 2 triangles, so we get the material index directly
-    const triangleFaceIndex = intersect.faceIndex!;
-    const materialIndex = Math.floor(triangleFaceIndex / 2);
-
-    // The material index directly corresponds to our faces array
-    // since we create materials in the same order as the faces array
-    const face = this.faces[materialIndex];
-
-    if (face) {
-      let tooltip = document.getElementById('cube-tooltip');
-      if (!tooltip) {
-        tooltip = document.createElement('div');
-        tooltip.id = 'cube-tooltip';
-
-        // Get theme colors for consistent styling
-        const primaryColor = getComputedStyle(document.documentElement)
-          .getPropertyValue('--primary-color').trim() || '#1A1A1A';
-        const secondaryColor = getComputedStyle(document.documentElement)
-          .getPropertyValue('--secondary-color').trim() || '#26A69A';
-
-        tooltip.style.cssText = `
-          position: fixed;
-          background: linear-gradient(135deg, ${primaryColor} 0%, rgba(26, 26, 26, 0.95) 100%);
-          color: var(--text-color, #ffffff);
-          padding: 20px 24px;
-          border-radius: 16px;
-          font-family: 'Inter', sans-serif;
-          pointer-events: none;
-          z-index: 10000;
-          transition: all 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
-          border: 2px solid ${secondaryColor};
-          box-shadow:
-            0 20px 40px rgba(0, 0, 0, 0.4),
-            0 0 20px rgba(38, 166, 154, 0.3),
-            inset 0 1px 0 rgba(255, 255, 255, 0.1);
-          max-width: 380px;
-          line-height: 1.5;
-          backdrop-filter: blur(20px);
-          transform: translateY(-10px) scale(0.95);
-          opacity: 0;
-        `;
-        document.body.appendChild(tooltip);
+  private getMaterialIndex(faceIndex: number): number {
+    const groups = (this.cube.geometry as THREE.BoxGeometry).groups;
+    for (const group of groups) {
+      const startTri = group.start / 3;
+      const endTri = (group.start + group.count) / 3;
+      if (faceIndex >= startTri && faceIndex < endTri) {
+        return group.materialIndex ?? 0;
       }
-
-      // Create enhanced tooltip content with title and description
-      const title = face.technology;
-      const description = face.tooltip;
-
-      // Get secondary color for styling
-      const currentSecondaryColor = getComputedStyle(document.documentElement)
-        .getPropertyValue('--secondary-color').trim() || '#26A69A';
-
-      tooltip.innerHTML = `
-        <div style="
-          font-family: 'Orbitron', sans-serif;
-          font-size: 22px;
-          font-weight: 800;
-          color: ${currentSecondaryColor};
-          margin-bottom: 16px;
-          text-shadow:
-            0 0 16px rgba(38, 166, 154, 0.8),
-            0 0 32px rgba(38, 166, 154, 0.4),
-            0 2px 4px rgba(0, 0, 0, 0.8);
-          letter-spacing: 1px;
-          text-transform: uppercase;
-          background: linear-gradient(135deg, ${currentSecondaryColor} 0%, rgba(38, 166, 154, 0.7) 100%);
-          -webkit-background-clip: text;
-          -webkit-text-fill-color: transparent;
-          background-clip: text;
-          position: relative;
-        ">${title}</div>
-        <div style="
-          font-family: 'Inter', sans-serif;
-          font-size: 15px;
-          color: var(--text-color, #ffffff);
-          line-height: 1.7;
-          text-shadow: 0 1px 3px rgba(0, 0, 0, 0.6);
-          opacity: 0.95;
-        ">${description}</div>
-      `;
-
-      // Smart positioning to avoid going off-screen
-      const tooltipRect = tooltip.getBoundingClientRect();
-      const viewportWidth = window.innerWidth;
-      const viewportHeight = window.innerHeight;
-
-      let left = event.clientX + 20;
-      let top = event.clientY - 80;
-
-      // Adjust if tooltip would go off right edge
-      if (left + tooltipRect.width > viewportWidth - 20) {
-        left = event.clientX - tooltipRect.width - 20;
-      }
-
-      // Adjust if tooltip would go off top edge
-      if (top < 20) {
-        top = event.clientY + 20;
-      }
-
-      // Adjust if tooltip would go off bottom edge
-      if (top + tooltipRect.height > viewportHeight - 20) {
-        top = viewportHeight - tooltipRect.height - 20;
-      }
-
-      tooltip.style.left = left + 'px';
-      tooltip.style.top = top + 'px';
-      tooltip.style.opacity = '1';
-      tooltip.style.transform = 'translateY(0) scale(1)';
     }
+    return 0;
   }
 
-  private hideTooltip(): void {
+  private showSkillsTooltip(intersect: THREE.Intersection, event: MouseEvent): void {
+    const faceIndex = intersect.faceIndex!;
+    const materialIndex = this.getMaterialIndex(faceIndex);
+    const face = this.faces[materialIndex];
+    if (!face) return;
+
+    let tooltip = document.getElementById('cube-tooltip');
+    if (!tooltip) {
+      tooltip = document.createElement('div');
+      tooltip.id = 'cube-tooltip';
+
+      const primaryColor = getComputedStyle(document.documentElement)
+        .getPropertyValue('--primary-color').trim() || '#1A1A1A';
+      const secondaryColor = getComputedStyle(document.documentElement)
+        .getPropertyValue('--secondary-color').trim() || '#26A69A';
+
+      tooltip.style.cssText = `
+        position: fixed;
+        background: linear-gradient(135deg, ${primaryColor} 0%, rgba(26, 26, 26, 0.95) 100%);
+        color: var(--text-color, #ffffff);
+        padding: 16px 20px 12px;
+        border-radius: 12px;
+        font-family: 'Inter', sans-serif;
+        pointer-events: auto;
+        cursor: pointer;
+        z-index: 10000;
+        transition: opacity 0.25s ease, transform 0.25s ease;
+        border: 1.5px solid ${secondaryColor};
+        box-shadow:
+          0 12px 30px rgba(0, 0, 0, 0.35),
+          0 0 15px rgba(38, 166, 154, 0.2);
+        min-width: 160px;
+        max-width: 260px;
+        line-height: 1.4;
+        backdrop-filter: blur(20px);
+        transform: translateY(0) scale(1);
+        opacity: 0;
+      `;
+      document.body.appendChild(tooltip);
+
+      tooltip.addEventListener('mouseenter', () => {
+        this.isTooltipHovered = true;
+        this.pauseRotation();
+      });
+
+      tooltip.addEventListener('mouseleave', () => {
+        this.isTooltipHovered = false;
+        this.hideSkillsTooltip();
+        this.resetWireframeGlow();
+        this.resumeRotation();
+      });
+
+      tooltip.addEventListener('click', (e) => {
+        e.stopPropagation();
+        if (this.onTooltipNavigate) {
+          this.onTooltipNavigate();
+        }
+        this.isTooltipHovered = false;
+        this.hideSkillsTooltip();
+        this.resetWireframeGlow();
+        this.resumeRotation();
+      });
+    }
+
+    const skillsHtml = face.skills.map(skill => `
+      <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 4px;">
+        <span style="color: ${face.color}; font-size: 12px; flex-shrink: 0;">▸</span>
+        <span style="font-family: 'Inter', sans-serif; font-size: 14px; color: var(--text-color, #ffffff);">${skill}</span>
+      </div>
+    `).join('');
+
+    tooltip.innerHTML = `
+      <div style="margin-bottom: 10px;">
+        <span style="
+          font-family: 'Orbitron', sans-serif;
+          font-size: 14px;
+          font-weight: 800;
+          color: ${face.color};
+          letter-spacing: 1.5px;
+        ">${face.category.toUpperCase()}</span>
+      </div>
+      <div style="display: flex; flex-direction: column; gap: 2px;">
+        ${skillsHtml}
+      </div>
+      <div style="margin-top: 10px; padding-top: 8px; border-top: 1px solid rgba(255,255,255,0.1); font-size: 11px; color: rgba(255,255,255,0.4); text-align: center; letter-spacing: 0.5px;">
+        Click to view work →
+      </div>
+    `;
+
+    // Smart positioning to avoid going off-screen
+    const tooltipRect = tooltip.getBoundingClientRect();
+    const viewportWidth = window.innerWidth;
+    const viewportHeight = window.innerHeight;
+
+    let left = event.clientX + 20;
+    let top = event.clientY - 80;
+
+    if (left + tooltipRect.width > viewportWidth - 20) {
+      left = event.clientX - tooltipRect.width - 20;
+    }
+    if (top < 20) {
+      top = event.clientY + 20;
+    }
+    if (top + tooltipRect.height > viewportHeight - 20) {
+      top = viewportHeight - tooltipRect.height - 20;
+    }
+
+    tooltip.style.left = left + 'px';
+    tooltip.style.top = top + 'px';
+    tooltip.style.opacity = '1';
+    tooltip.style.transform = 'translateY(0) scale(1)';
+  }
+
+  private hideSkillsTooltip(): void {
     const tooltip = document.getElementById('cube-tooltip');
     if (tooltip) {
       tooltip.style.opacity = '0';
@@ -724,7 +745,7 @@ export class ThreejsCubeService {
         const basicMaterial = material as THREE.MeshBasicMaterial;
         if (basicMaterial.map) {
           // Recreate the face material with updated theme colors
-          const newMaterial = this.createFaceMaterial(this.faces[index].technology, index);
+          const newMaterial = this.createFaceMaterial(this.faces[index].category, index);
 
           // Dispose of old texture
           basicMaterial.map.dispose();
