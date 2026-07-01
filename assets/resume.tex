@@ -1,0 +1,228 @@
+%-------------------------
+% Resume in Latex
+% Author : Jake Gutierrez
+% Based off of: https://github.com/sb2nov/resume
+% License : MIT
+%------------------------
+
+\documentclass[letterpaper,11pt]{article}
+
+\usepackage{latexsym}
+\usepackage[empty]{fullpage}
+\usepackage{titlesec}
+\usepackage{marvosym}
+\usepackage[usenames,dvipsnames]{color}
+\usepackage{verbatim}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\usepackage{fancyhdr}
+\usepackage[english]{babel}
+\usepackage{tabularx}
+%----------FONT OPTIONS----------
+\usepackage[sfdefault]{roboto}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyfoot{}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0pt}
+
+\addtolength{\oddsidemargin}{-0.5in}
+\addtolength{\evensidemargin}{-0.5in}
+\addtolength{\textwidth}{1in}
+\addtolength{\topmargin}{-.5in}
+\addtolength{\textheight}{1.0in}
+
+\urlstyle{same}
+
+\raggedbottom
+\raggedright
+\setlength{\tabcolsep}{0in}
+
+\titleformat{\section}{
+  \vspace{-2pt}\scshape\raggedright\large
+}{}{0em}{}[\color{black}\titlerule \vspace{-3pt}]
+
+\newcommand{\resumeItem}[1]{
+  \item\small{
+    {#1 \vspace{0pt}}
+  }
+}
+
+\newcommand{\resumeSubheading}[4]{
+  \vspace{-2pt}\item
+    \begin{tabular*}{0.97\textwidth}[t]{l@{\extracolsep{\fill}}r}
+      \textbf{#1} & #2 \\
+      \textit{\small#3} & \textit{\small #4} \\
+    \end{tabular*}\vspace{-3pt}
+}
+
+\newcommand{\resumeSubSubheading}[2]{
+    \item
+    \begin{tabular*}{0.97\textwidth}{l@{\extracolsep{\fill}}r}
+      \textit{\small#1} & \textit{\small #2} \\
+    \end{tabular*}\vspace{-3pt}
+}
+
+\newcommand{\resumeProjectHeading}[2]{
+    \item
+    \begin{tabular*}{0.97\textwidth}{l@{\extracolsep{\fill}}r}
+      \small#1 & #2 \\
+    \end{tabular*}\vspace{-3pt}
+}
+
+\newcommand{\resumeSubItem}[1]{\resumeItem{#1}\vspace{-4pt}}
+
+\renewcommand\labelitemii{$\vcenter{\hbox{\tiny$\bullet$}}$}
+
+\newcommand{\resumeSubHeadingListStart}{\begin{itemize}[leftmargin=0.15in, label={}]}
+\newcommand{\resumeSubHeadingListEnd}{\end{itemize}}
+\newcommand{\resumeItemListStart}{\begin{itemize}[topsep=0pt, partopsep=0pt]}
+\newcommand{\resumeItemListEnd}{\end{itemize}\vspace{-1pt}}
+
+\newcommand{\resumeProjectHeader}[1]{
+  \vspace{2pt}\item[\normalsize\textendash]
+    {\small\textbf{#1}}
+}
+
+%-------------------------------------------
+%%%%%%  RESUME STARTS HERE  %%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+
+\begin{document}
+
+%----------HEADING----------
+% \begin{tabular*}{\textwidth}{l@{\extracolsep{\fill}}r}
+%   \textbf{\href{http://sourabhbajaj.com/}{\Large Sourabh Bajaj}} & Email : \href{mailto:sourabh@sourabhbajaj.com}{sourabh@sourabhbajaj.com}\\
+%   \href{http://sourabhbajaj.com/}{http://www.sourabhbajaj.com} & Mobile : +1-123-456-7890 \\
+% \end{tabular*}
+
+\begin{center}
+    \textbf{\Huge UMA SHANKAR ANANTHARAPU} \\ \vspace{2pt}
+    \small\textbf{Senior Software Engineer} \\ \vspace{5pt}
+    \small 87122 83519 $|$ \href{mailto:umashankar.anantharapu97@gmail.com}{\underline{umashankar.anantharapu97@gmail.com}} $|$
+    \href{https://umashankar-anantharapu.github.io/portfolio/}{\underline{umashankar-anantharapu.github.io/portfolio}}
+\end{center}
+
+  %-----------PROFILE-----------
+\section{Profile}
+ \begin{itemize}[leftmargin=0.15in, label={}]
+    \small{\item{
+     Frontend Engineer with 6+ years of experience designing and delivering enterprise-scale Angular Applications. Specialized in Micro Frontend Architecture, data visualization, and scalable UI engineering.
+    }}
+    \small{\item{
+     Experienced in leading frontend teams, driving architectural decisions, and building high-performance applications used by global enterprise clients.
+    }}
+ \end{itemize}
+
+
+%-----------SKILLS-----------
+\section{Skills}
+ \begin{itemize}[leftmargin=0.15in, label={}]
+    \small{\item{
+     \textbf{Frontend:} Angular 19, TypeScript, JavaScript, HTML5, CSS3, RxJS, NgRx, Tailwind CSS \\[3pt]
+     \textbf{Data Visualization:} Highcharts, AG-Grid, AG-Charts, FusionCharts, NGX-Charts, Gridster, Dell Design System \\[3pt]
+     \textbf{Architecture:} Micro Frontend, Module Federation, Monorepo, Component Libraries \\[3pt]
+     \textbf{Data Integration:} REST APIs, GraphQL (Apollo Angular), WebSocket, MQTT \\[3pt]
+     \textbf{Graphics \& Canvas:} Three.js, Fabric.js, Konva.js, Blender (GLTF) \\[3pt]
+     \textbf{Build \& CI/CD:} Webpack, npm, Git, CI/CD pipelines, Docker \\[3pt]
+     \textbf{AI \& Productivity:} Windsurf, AI-assisted development workflows
+    }}
+ \end{itemize}
+
+
+%-----------EXPERIENCE-----------
+\section{Experience}
+
+\resumeSubHeadingListStart
+
+\resumeSubheading
+{Deloitte}{Oct 2025 -- Present}
+{Senior Consultant | Frontend Engineering}{}
+\resumeItemListStart
+\resumeProjectHeader{ATLAS -- \textit{Dell}}
+\resumeItem{Spearheaded \textbf{Angular} 16 to 19 upgrade across 50+ modules, ensuring zero downtime and full backward compatibility}
+\resumeItem{Designed and implemented \textbf{Micro Frontend} architecture, decomposing a monolithic application into independently deployable modules}
+\resumeItem{Built scalable UI components using \textbf{Dell Design System}, ensuring consistent UX across the enterprise platform}
+\resumeItem{Coordinated with product, design, and QA teams in an \textbf{Agile} environment to deliver features aligned with enterprise roadmap}
+\resumeProjectHeader{Fulfillment Engine -- \textit{Dell}}
+\resumeItem{Delivered 20+ feature enhancements and resolved critical production bugs, improving application stability and reliability}
+\resumeItem{Developed new features and pages using \textbf{Dell Design System}, maintaining consistent UI/UX across the platform}
+\resumeItemListEnd
+
+\resumeSubheading
+{DigiTele Networks (Greenko Group)}{Dec 2024 -- Oct 2025}
+{Deputy Manager}{}
+\resumeItemListStart
+\resumeProjectHeader{Celeste Productisation -- Enterprise dashboard platform built on Micro Frontend architecture}
+\resumeItem{Engineered end-to-end modular frontend application using \textbf{Angular 18} and \textbf{Micro Frontend} architecture, managing App Shell and remote MFEs for dashboards, configurations, and admin management}
+\resumeItem{Collaborated with stakeholders to translate business requirements into scalable frontend solutions, initiating project from POC to production}
+\resumeItem{Integrated \textbf{Highcharts}, \textbf{AG-Charts}, \textbf{AG-Grid}, and \textbf{Gridster} for interactive data visualization dashboards}
+\resumeItem{Built \textbf{GraphQL} integrations using \textbf{Apollo Angular}, enabling dynamic schema introspection and query execution}
+\resumeItem{Designed \textbf{NgRx} state management architecture handling chart metadata and complex user selections}
+\resumeItem{Created shared component libraries published to private npm registry and configured \textbf{CI/CD} pipelines for automated testing and deployment}
+\resumeItem{Conducted code reviews and enforced code quality standards across the frontend team}
+\resumeItemListEnd
+
+\resumeSubheading
+{Brane Enterprises}{Dec 2022 -- Nov 2024}
+{Team Lead | Solution Leader}{}
+\resumeItemListStart
+\resumeProjectHeader{MCC Entity Builder -- Dynamic page rendering engine for enterprise entities}
+\resumeItem{Triaged and resolved 50+ production defects, reducing incident response time and improving application stability}
+\resumeItem{Built dynamic HTML and CSS rendering engine for client-side pages, templates, cards, and tabs with responsive design}
+\resumeItem{Led frontend team of 7 engineers, conducting code reviews, managing merge requests, and overseeing release cycles}
+\resumeItem{Built a custom dynamic module for drag-and-drop dashboard layouts, enabling users to create and arrange widgets without third-party dependencies}
+\resumeProjectHeader{Dashboard Analytics Charts -- Customizable KPI and analytics platform}
+\resumeItem{Integrated \textbf{FusionCharts} to build 15+ interactive chart types, enabling real-time data visualization}
+\resumeItem{Created customizable KPI templates allowing users to dynamically generate and configure their own dashboards}
+\resumeProjectHeader{IOT Dashboard -- Real-time IoT monitoring with Micro Frontend architecture}
+\resumeItem{Designed and implemented \textbf{Micro Frontend} architecture, decomposing a monolithic codebase into independently deployable modules}
+\resumeItem{Built dynamic canvas visualizations using \textbf{Fabric.js} and \textbf{Konva.js} for real-time device monitoring}
+\resumeItem{Managed end-to-end \textbf{MFE} deployment across environments, coordinating team deliverables within sprint timelines}
+\resumeProjectHeader{ICO Sphere -- Interactive 3D data visualization platform}
+\resumeItem{Conducted R\&D on \textbf{Three.js} for advanced 3D graphics and interactive globe visualizations}
+\resumeItem{Built interactive globe animations with point-click triggers and integrated \textbf{Blender} GLTF models for seamless 3D rendering}
+\resumeItemListEnd
+
+\resumeSubheading
+{Sree Tech Tammina Software Solutions}{June 2020 -- Dec 2022}
+{Associate Software Developer}{}
+\resumeItemListStart
+\resumeProjectHeader{Career Information System (CIS)}
+\resumeItem{Built frontend from ground up using \textbf{Angular 8} with \textbf{NgRx} for centralized state management and \textbf{RxJS} for reactive data handling}
+\resumeItem{Developed responsive UI using \textbf{Tailwind CSS} and \textbf{Angular Material}, building Admin module for multi-platform content management}
+\resumeProjectHeader{CareerTrek}
+\resumeItem{Executed \textbf{Angular 8 to 13} migration across the platform, resolving breaking changes and ensuring full feature parity}
+\resumeItem{Designed career assessment modules with dynamic form generation for lifestyle-based occupation filtering (housing, travel, food)}
+\resumeItem{Addressed bugs and delivered feature enhancements to improve user experience and application functionality}
+\resumeItemListEnd
+
+\resumeSubHeadingListEnd
+
+
+%-----------CORE EXPERTISE-----------
+\section{Core Expertise}
+ \begin{itemize}[leftmargin=0.15in, label={}]
+    \small{\item{
+     \textbf{Enterprise Angular Architecture} -- Micro Frontend decomposition, module federation, multi-version upgrades across 50+ modules with zero-downtime strategies \\
+     \textbf{Data Visualization Platforms} -- Customizable KPI dashboards, real-time IoT monitoring, interactive 3D globe visualizations, dynamic chart rendering \\
+     \textbf{Team Leadership} -- Leading cross-functional teams of 7--11 engineers, code review processes, release management, Agile delivery \\
+     \textbf{UI/UX Engineering} -- Design system integration (Dell Design System), responsive design, canvas-based rendering, dynamic form generation
+    }}
+ \end{itemize}
+
+
+%-----------EDUCATION-----------
+\section{Education}
+\resumeSubHeadingListStart
+
+\resumeSubheading
+{Kakatiya University}{Warangal, India}
+{Bachelor of Technology in Civil Engineering}{2015 -- 2019}
+
+\resumeSubHeadingListEnd
+
+
+%-------------------------------------------
+\end{document}
